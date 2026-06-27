@@ -1,0 +1,317 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Easing functions (animate skill) ── */
+:root {
+  --ease-out-quint: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out-cubic: cubic-bezier(.645, .045, .355, 1);
+  --ease-out-cubic: cubic-bezier(.33, 1, .68, 1);
+}
+
+/* ── IDE Rose Dark — Design Tokens ── */
+:root {
+  /* Layout */
+  --sidebar-width: 220px;
+  --tab-bar-height: 36px;
+  --status-bar-height: 22px;
+
+  /* IDE Chrome */
+  --ide-bg:           #0D1117;
+  --ide-sidebar-bg:   #010409;
+  --ide-editor-bg:    #0D1117;
+  --ide-active-bg:    #161B22;
+  --ide-hover-bg:     #1C2128;
+  --ide-border:       #21262D;
+  --ide-border-sub:   #161B22;
+
+  /* Text */
+  --ide-text:         #E6EDF3;
+  --ide-text-soft:    #8B949E;
+  --ide-text-muted:   #484F58;
+  --ide-text-comment: #6E7681;
+
+  /* Rose accent */
+  --accent:           #D4507A;
+  --accent-hover:     #E8708F;
+  --accent-light:     rgba(212, 80, 122, 0.15);
+  --accent-lighter:   rgba(212, 80, 122, 0.07);
+
+  /* Syntax palette */
+  --syn-blue:   #79C0FF;
+  --syn-green:  #56D364;
+  --syn-yellow: #E3B341;
+  --syn-orange: #FFA657;
+  --syn-purple: #D2A8FF;
+  --syn-red:    #FF7B72;
+
+  /* Status bar */
+  --status-bg:        #D4507A;
+  --status-text:      #fff;
+
+  /* Surfaces */
+  --card-bg:    #161B22;
+  --card-bg-2:  #1C2128;
+
+  /* Legacy compat — section components use these */
+  --bg:           var(--ide-bg);
+  --card-bg:      #161B22;
+  --text:         var(--ide-text);
+  --text-soft:    var(--ide-text-soft);
+  --text-muted:   var(--ide-text-muted);
+  --border:       var(--ide-border);
+  --border-light: var(--ide-border-sub);
+  --tag-bg:       var(--ide-active-bg);
+  --nav-bg:       var(--ide-sidebar-bg);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  height: 100%;
+}
+
+body {
+  background: var(--ide-bg);
+  color: var(--ide-text);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  overflow: hidden;
+  height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── IDE Shell Grid ── */
+.ide-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--tab-bar-height) 1fr var(--status-bar-height);
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.ide-sidebar-header {
+  grid-column: 1;
+  grid-row: 1;
+  background: var(--ide-sidebar-bg);
+  border-right: 1px solid var(--ide-border);
+  border-bottom: 1px solid var(--ide-border);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ide-tab-bar {
+  grid-column: 2;
+  grid-row: 1;
+  background: var(--ide-sidebar-bg);
+  border-bottom: 1px solid var(--ide-border);
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.ide-tab-bar::-webkit-scrollbar { display: none; }
+
+.ide-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  background: var(--ide-sidebar-bg);
+  border-right: 1px solid var(--ide-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ide-border) transparent;
+}
+.ide-sidebar::-webkit-scrollbar { width: 3px; }
+.ide-sidebar::-webkit-scrollbar-track { background: transparent; }
+.ide-sidebar::-webkit-scrollbar-thumb { background: var(--ide-border); border-radius: 2px; }
+
+.ide-editor {
+  grid-column: 2;
+  grid-row: 2;
+  background: var(--ide-editor-bg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ide-border) transparent;
+  position: relative;
+}
+.ide-editor::-webkit-scrollbar { width: 8px; }
+.ide-editor::-webkit-scrollbar-track { background: var(--ide-bg); }
+.ide-editor::-webkit-scrollbar-thumb {
+  background: #30363D;
+  border-radius: 4px;
+  border: 2px solid var(--ide-bg);
+}
+
+.ide-status-bar {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  background: var(--status-bg);
+  color: var(--status-text);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  user-select: none;
+}
+
+/* ── Mobile: sidebar becomes drawer ── */
+@media (max-width: 768px) {
+  .ide-shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "sidebar-header"
+      "editor"
+      "statusbar";
+    grid-template-rows: var(--tab-bar-height) 1fr var(--status-bar-height);
+  }
+
+  .ide-sidebar-header {
+    grid-column: 1;
+    grid-row: 1;
+    border-right: none;
+  }
+
+  .ide-tab-bar {
+    display: none;
+  }
+
+  .ide-sidebar {
+    position: fixed;
+    top: var(--tab-bar-height);
+    left: 0;
+    bottom: var(--status-bar-height);
+    width: var(--sidebar-width);
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 200ms var(--ease-out-cubic);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+    grid-column: unset;
+    grid-row: unset;
+  }
+
+  .ide-sidebar.drawer-open {
+    transform: translateX(0);
+  }
+
+  .ide-editor {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ide-status-bar {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+/* ── Typography: Fraunces for all section headings ── */
+.ide-editor h1 {
+  font-family: var(--font-display, serif);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.ide-editor h2 {
+  font-family: var(--font-display, serif);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.ide-editor h3 {
+  font-family: var(--font-display, serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* ── Transitions: only interactive elements ── */
+button, a, [role="button"] {
+  transition:
+    background-color 150ms var(--ease-out-quint),
+    border-color     150ms var(--ease-out-quint),
+    color            150ms var(--ease-out-quint),
+    transform        150ms var(--ease-out-quint),
+    box-shadow       150ms var(--ease-out-quint),
+    opacity          150ms var(--ease-out-quint);
+}
+
+/* ── Syntax token utilities ── */
+.token-blue   { color: var(--syn-blue); }
+.token-green  { color: var(--syn-green); }
+.token-yellow { color: var(--syn-yellow); }
+.token-orange { color: var(--syn-orange); }
+.token-purple { color: var(--syn-purple); }
+.token-rose   { color: var(--accent); }
+.token-muted  { color: var(--ide-text-comment); }
+
+/* ── Cursor blink (for decorative IDE elements) ── */
+@keyframes ide-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.ide-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent);
+  animation: ide-blink 1.2s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+
+/* ── Sidebar scanline texture ── */
+.ide-sidebar::before {
+  content: '';
+  position: fixed;
+  top: var(--tab-bar-height);
+  left: 0;
+  width: var(--sidebar-width);
+  bottom: var(--status-bar-height);
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(255,255,255,0.008) 1px,
+    rgba(255,255,255,0.008) 2px
+  );
+  z-index: 1;
+}
+
+/* ── Section scroll margin for tab-driven navigation ── */
+.ide-section { scroll-margin-top: 16px; }
+
+/* ── Card hover (CSS-only, fast) ── */
+.ide-card {
+  transition:
+    border-color 150ms var(--ease-out-quint),
+    transform    200ms var(--ease-out-quint),
+    box-shadow   200ms var(--ease-out-quint);
+}
+.ide-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
