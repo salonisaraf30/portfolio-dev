@@ -51,7 +51,10 @@ export default function Hero() {
         <div style={{ flex: 1, minWidth: 280 }}>
           <h1 style={{
             fontSize: "clamp(36px, 4.5vw, 56px)",
-            fontWeight: 800,
+            fontWeight: 700,
+            fontFamily: "var(--font-body)",
+            fontStyle: "normal",
+            letterSpacing: "-0.04em",
             color: "var(--ide-text)",
             marginBottom: 20,
           }}>
@@ -123,34 +126,32 @@ export default function Hero() {
             width: 200,
             height: 200,
             borderRadius: 16,
-            background: "linear-gradient(135deg, rgba(212,80,122,0.15) 0%, rgba(121,192,255,0.15) 100%)",
             border: "1px solid var(--ide-border)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            position: "relative",
             overflow: "hidden",
+            position: "relative",
           }}>
-            {/* Grid lines */}
+            {/* Rose accent line at top */}
             <div style={{
               position: "absolute",
-              inset: 0,
-              backgroundImage: "linear-gradient(var(--ide-border) 1px, transparent 1px), linear-gradient(90deg, var(--ide-border) 1px, transparent 1px)",
-              backgroundSize: "20px 20px",
-              opacity: 0.4,
-            }} />
-            <span style={{
-              fontFamily: "var(--font-display)",
-              fontStyle: "italic",
-              fontSize: 52,
-              fontWeight: 800,
-              color: "var(--accent)",
-              position: "relative",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 2,
+              background: "var(--accent)",
               zIndex: 1,
-              letterSpacing: "-0.04em",
-            }}>
-              SS
-            </span>
+            }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photo.jpeg"
+              alt="Saloni Saraf"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center top",
+                display: "block",
+              }}
+            />
           </div>
           <p style={{
             fontFamily: "var(--font-mono)",

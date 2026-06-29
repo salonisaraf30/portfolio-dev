@@ -221,7 +221,7 @@ export default function IDELayout({ children }: { children: React.ReactNode }) {
     <div className="ide-shell">
 
       {/* ── Sidebar header (logo area) ── */}
-      <div className="ide-sidebar-header">
+      <div className="ide-sidebar-header" style={{ position: "relative", zIndex: 51 }}>
         <button
           className="hamburger"
           onClick={() => setDrawerOpen(o => !o)}
@@ -355,7 +355,7 @@ export default function IDELayout({ children }: { children: React.ReactNode }) {
           }}>
             Stack
           </p>
-          {["Python", "TypeScript", "React / Next.js", "Claude API", "TensorFlow", "PyTorch", "Django", "Supabase"].map(skill => (
+          {["Python", "TypeScript", "React / Next.js", "Claude API", "LangChain", "TensorFlow", "PyTorch", "HuggingFace", "RAG / Vector DBs", "Django", "Supabase", "Prompt Engineering"].map(skill => (
             <div key={skill} style={{
               padding: "2px 12px 2px 22px",
               fontFamily: "var(--font-mono)",
