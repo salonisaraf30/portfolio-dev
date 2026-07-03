@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Fraunces, DM_Mono, DM_Sans } from "next/font/google";
+import { Space_Grotesk, DM_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import IDELayout from "@/components/layout/IDELayout";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import ChatBot from "@/components/features/ChatBot";
 
-const fraunces = Fraunces({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -19,7 +20,7 @@ const dmMono = DM_Mono({
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   weight: ["300", "400", "500", "600", "700"],
@@ -47,11 +48,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${fraunces.variable} ${dmMono.variable} ${dmSans.variable}`}>
-        <IDELayout>
-          {children}
-        </IDELayout>
-        <ChatBot />
+      <body className={`${spaceGrotesk.variable} ${dmMono.variable} ${inter.variable}`}>
+        <ThemeProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <ChatBot />
+        </ThemeProvider>
       </body>
     </html>
   );

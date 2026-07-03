@@ -13,7 +13,7 @@ const iconMap: Record<string, React.ElementType<any>> = {
 
 export default function DomainFocus() {
   return (
-    <section style={{ padding: "48px 40px 64px", maxWidth: 960 }}>
+    <section style={{ padding: "48px 40px 64px", maxWidth: 960, margin: "0 auto" }}>
       <SectionLabel>Expertise</SectionLabel>
       <h2
         style={{

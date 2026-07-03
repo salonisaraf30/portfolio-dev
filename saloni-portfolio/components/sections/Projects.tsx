@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "@/lib/data";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Tag from "@/components/ui/Tag";
@@ -185,11 +186,216 @@ function ProjectHeader({ animation, accentDark }: { animation: string; accentDar
   return null;
 }
 
+/* ── mini "window chrome" preview, echoes the Terminal component ── */
+function LivePreview({ animation, accent }: { animation: string; accent: string }) {
+  return (
+    <div
+      style={{
+        border: "1px solid var(--border)",
+        borderRadius: 10,
+        overflow: "hidden",
+        background: "var(--bg)",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 6,
+          padding: "8px 10px",
+          borderBottom: "1px solid var(--border)",
+          background: "var(--card-bg-2)",
+        }}
+      >
+        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#FF5F56" }} />
+        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#FFBD2E" }} />
+        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#27C93F" }} />
+        <span
+          style={{
+            marginLeft: 6,
+            fontFamily: "var(--font-mono)",
+            fontSize: 10,
+            color: "var(--text-muted)",
+          }}
+        >
+          live preview
+        </span>
+      </div>
+      <div style={{ padding: "10px 12px" }}>
+        <ProjectHeader animation={animation} accentDark={accent} />
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({
+  p,
+  index,
+  featured,
+  open,
+  onToggle,
+}: {
+  p: (typeof projects)[number];
+  index: number;
+  featured?: boolean;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const accent = p.accentDark;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, delay: index * 0.06, ease: [0.23, 1, 0.32, 1] }}
+      className={featured ? "project-card-featured" : undefined}
+      style={{
+        background: "var(--card-bg)",
+        border: "1px solid var(--border)",
+        borderRadius: 16,
+        padding: 24,
+        display: "grid",
+        gridTemplateColumns: featured ? undefined : "1fr",
+        gap: featured ? 28 : 16,
+        gridColumn: featured ? "1 / -1" : undefined,
+      }}
+      whileHover={{ y: -4 }}
+      onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = accent; }}
+      onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"; }}
+    >
+      <div>
+        <LivePreview animation={p.animation} accent={accent} />
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+          <span
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: 11,
+              color: "var(--text-muted)",
+            }}
+          >
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <div style={{ height: 1, flex: 1, background: "var(--border-light)" }} />
+          <span
+            style={{
+              fontSize: 11,
+              fontWeight: 600,
+              padding: "3px 9px",
+              borderRadius: 20,
+              background: `${accent}18`,
+              color: accent,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {p.impact}
+          </span>
+        </div>
+
+        <p style={{ fontSize: 12, color: accent, fontWeight: 600, marginBottom: 6, letterSpacing: "0.01em" }}>
+          {p.tagline}
+        </p>
+        <h3
+          style={{
+            fontSize: featured ? 24 : 19,
+            fontWeight: 700,
+            color: "var(--text)",
+            marginBottom: 10,
+          }}
+        >
+          {p.title}
+        </h3>
+        <p style={{ fontSize: 14, color: "var(--text-soft)", lineHeight: 1.65, marginBottom: 14 }}>
+          {p.description}
+        </p>
+
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+              style={{ overflow: "hidden" }}
+            >
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: "2px 0 0",
+                  margin: "0 0 14px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 7,
+                  borderLeft: `2px solid ${accent}30`,
+                }}
+              >
+                {p.details.map((d) => (
+                  <li key={d} style={{ display: "flex", gap: 8, fontSize: 13, color: "var(--text-muted)", lineHeight: 1.5, paddingLeft: 12 }}>
+                    <span style={{ color: accent }}>·</span>{d}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 16 }}>
+          {p.tags.map((t) => <Tag key={t} label={t} accentColor={accent} />)}
+        </div>
+
+        <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: "auto" }}>
+          <button
+            onClick={onToggle}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 4,
+              fontSize: 12,
+              fontWeight: 600,
+              color: accent,
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              padding: 0,
+            }}
+          >
+            {open ? <><ChevronUp size={13} /> Less</> : <><ChevronDown size={13} /> Details</>}
+          </button>
+          {p.link && (
+            <a
+              href={p.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
+                fontSize: 12,
+                fontWeight: 600,
+                color: "var(--text-muted)",
+                textDecoration: "none",
+                marginLeft: "auto",
+              }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = accent; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--text-muted)"; }}
+            >
+              <ExternalLink size={12} /> View
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 export default function Projects() {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
   return (
-    <section id="projects" style={{ padding: "48px 40px 64px", maxWidth: 960 }}>
+    <section style={{ padding: "48px 40px 64px", maxWidth: 1040, margin: "0 auto" }}>
       <SectionLabel>Projects</SectionLabel>
       <h2
         style={{
@@ -206,120 +412,20 @@ export default function Projects() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          gap: 24,
+          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gap: 20,
         }}
       >
-        {projects.map((p) => {
-          const accent = p.accentDark;
-          const open = expanded[p.id];
-          return (
-            <div
-              key={p.id}
-              style={{
-                background: "var(--card-bg)",
-                border: `1px solid ${accent}30`,
-                borderRadius: 16,
-                overflow: "hidden",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              {/* Animated header */}
-              <div
-                style={{
-                  background: `${accent}10`,
-                  borderBottom: `1px solid ${accent}20`,
-                  padding: "16px",
-                  position: "relative",
-                }}
-              >
-                <ProjectHeader animation={p.animation} accentDark={p.accentDark} />
-              </div>
-
-              {/* Content */}
-              <div style={{ padding: "22px 22px", flex: 1, display: "flex", flexDirection: "column" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
-                  <h3 style={{ fontSize: 18, fontWeight: 700, color: "var(--text)" }}>{p.title}</h3>
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 600,
-                      padding: "3px 9px",
-                      borderRadius: 6,
-                      background: accent,
-                      color: "#fff",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {p.impact}
-                  </span>
-                </div>
-
-                <p style={{ fontSize: 12, color: accent, fontWeight: 600, marginBottom: 10 }}>{p.tagline}</p>
-                <p style={{ fontSize: 14, color: "var(--text-soft)", lineHeight: 1.6, marginBottom: 14, flex: 1 }}>
-                  {p.description}
-                </p>
-
-                {/* Expandable details */}
-                {open && (
-                  <ul style={{ listStyle: "none", padding: 0, margin: "0 0 14px", display: "flex", flexDirection: "column", gap: 6 }}>
-                    {p.details.map((d) => (
-                      <li key={d} style={{ display: "flex", gap: 8, fontSize: 13, color: "var(--text-muted)", lineHeight: 1.5 }}>
-                        <span style={{ color: accent }}>·</span>{d}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 14 }}>
-                  {p.tags.map((t) => <Tag key={t} label={t} accentColor={accent} />)}
-                </div>
-
-                <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                  <button
-                    onClick={() => setExpanded((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 4,
-                      fontSize: 12,
-                      fontWeight: 600,
-                      color: accent,
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      padding: 0,
-                    }}
-                  >
-                    {open ? <><ChevronUp size={13} /> Less</> : <><ChevronDown size={13} /> Details</>}
-                  </button>
-                  {p.link && (
-                    <a
-                      href={p.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 4,
-                        fontSize: 12,
-                        fontWeight: 600,
-                        color: "var(--text-muted)",
-                        textDecoration: "none",
-                        marginLeft: "auto",
-                      }}
-                      onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = accent; }}
-                      onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "var(--text-muted)"; }}
-                    >
-                      <ExternalLink size={12} /> View
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          );
-        })}
+        {projects.map((p, i) => (
+          <ProjectCard
+            key={p.id}
+            p={p}
+            index={i}
+            featured={i === 0}
+            open={!!expanded[p.id]}
+            onToggle={() => setExpanded((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
+          />
+        ))}
       </div>
     </section>
   );

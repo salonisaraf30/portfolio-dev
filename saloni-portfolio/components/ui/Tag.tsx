@@ -7,9 +7,9 @@ export default function Tag({ label, accentColor }: { label: string; accentColor
       fontWeight: 400,
       padding: "2px 8px",
       borderRadius: 4,
-      background: accentColor ? `${accentColor}18` : "var(--ide-active-bg)",
-      color: accentColor || "var(--syn-blue)",
-      border: `1px solid ${accentColor ? `${accentColor}28` : "var(--ide-border)"}`,
+      background: accentColor ? `${accentColor}18` : "var(--card-bg-2)",
+      color: accentColor || "var(--text-soft)",
+      border: `1px solid ${accentColor ? `${accentColor}28` : "var(--border)"}`,
       whiteSpace: "nowrap",
       letterSpacing: "0.01em",
     }}>

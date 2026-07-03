@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Zap, Target, Cpu, Activity, BarChart3, Layers } from "lucide-react";
+import { Zap, Target, Cpu, Activity, Layers } from "lucide-react";
 import { impactStats } from "@/lib/data";
 import SectionLabel from "@/components/ui/SectionLabel";
 
@@ -10,13 +10,12 @@ const iconMap: Record<string, React.ElementType<any>> = {
   Target,
   Cpu,
   Activity,
-  BarChart3,
   Layers,
 };
 
 export default function ImpactStats() {
   return (
-    <section style={{ padding: "48px 40px 64px", maxWidth: 960 }}>
+    <section style={{ padding: "48px 40px 64px", maxWidth: 960, margin: "0 auto" }}>
       <SectionLabel>Impact</SectionLabel>
       <h2
         style={{
@@ -24,7 +23,7 @@ export default function ImpactStats() {
           fontWeight: 700,
           letterSpacing: "-0.02em",
           color: "var(--text)",
-          marginBottom: 40,
+          marginBottom: 32,
         }}
       >
         Numbers that matter
@@ -32,67 +31,74 @@ export default function ImpactStats() {
 
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-          gap: 20,
+          background: "var(--card-bg)",
+          border: "1px solid var(--border)",
+          borderRadius: 14,
+          padding: "18px 8px",
+          display: "flex",
+          alignItems: "stretch",
+          overflowX: "auto",
         }}
       >
-        {impactStats.map((stat) => {
+        {impactStats.map((stat, i) => {
           const Icon = iconMap[stat.icon];
           return (
-            <div
-              key={stat.label}
-              style={{
-                background: "var(--card-bg)",
-                border: "1px solid var(--border)",
-                borderRadius: 14,
-                padding: "24px 20px",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: 10,
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
-                (e.currentTarget as HTMLElement).style.boxShadow =
-                  "0 12px 32px rgba(0,0,0,0.1)";
-                (e.currentTarget as HTMLElement).style.borderColor = "var(--accent)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
-                (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
-              }}
-            >
+            <React.Fragment key={stat.label}>
               <div
                 style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 9,
-                  background: "var(--accent-light)",
+                  flex: "1 1 0",
+                  minWidth: 128,
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  color: "var(--accent)",
+                  gap: 10,
+                  padding: "4px 16px",
                 }}
               >
-                {Icon && <Icon size={17} />}
+                <div
+                  style={{
+                    width: 26,
+                    height: 26,
+                    borderRadius: 7,
+                    background: "var(--accent-light)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--accent)",
+                    flexShrink: 0,
+                  }}
+                >
+                  {Icon && <Icon size={13} />}
+                </div>
+                <div style={{ minWidth: 0 }}>
+                  <p
+                    style={{
+                      fontSize: 18,
+                      fontWeight: 700,
+                      color: "var(--accent)",
+                      letterSpacing: "-0.02em",
+                      lineHeight: 1.1,
+                    }}
+                  >
+                    {stat.value}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: 11,
+                      color: "var(--text-muted)",
+                      lineHeight: 1.3,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {stat.label}
+                  </p>
+                </div>
               </div>
-              <p
-                style={{
-                  fontSize: 28,
-                  fontWeight: 700,
-                  color: "var(--accent)",
-                  letterSpacing: "-0.02em",
-                  lineHeight: 1,
-                }}
-              >
-                {stat.value}
-              </p>
-              <p style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.4 }}>
-                {stat.label}
-              </p>
-            </div>
+              {i < impactStats.length - 1 && (
+                <div style={{ width: 1, background: "var(--border-light)", flexShrink: 0 }} />
+              )}
+            </React.Fragment>
           );
         })}
       </div>

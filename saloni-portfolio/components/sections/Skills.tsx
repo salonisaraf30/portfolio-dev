@@ -15,7 +15,7 @@ const iconMap: Record<string, React.ElementType<any>> = {
 
 export default function Skills() {
   return (
-    <section id="skills" style={{ padding: "48px 40px 64px", maxWidth: 960 }}>
+    <section style={{ padding: "48px 40px 64px", maxWidth: 960, margin: "0 auto" }}>
       <SectionLabel>Skills</SectionLabel>
       <h2
         style={{

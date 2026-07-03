@@ -7,10 +7,10 @@ import SectionLabel from "@/components/ui/SectionLabel";
 export default function Contact() {
   return (
     <section
-      id="contact"
       style={{
         padding: "48px 40px 64px",
         maxWidth: 960,
+        margin: "0 auto",
         textAlign: "center",
       }}
     >

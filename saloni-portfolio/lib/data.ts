@@ -7,7 +7,6 @@ export const personalInfo = {
   email: "salonisaraf307@gmail.com",
   linkedin: "https://www.linkedin.com/in/salonisaraf02",
   github: "https://github.com/salonisaraf30",
-  githubUsername: "salonisaraf30",
 };
 
 export const heroTagline = "Saloni Saraf builds intelligent systems that solve real problems.";
@@ -32,7 +31,44 @@ export const education = [
   },
 ];
 
-export const experience = [
+interface ExperienceItem {
+  company: string;
+  role: string;
+  subtitle: string;
+  location: string;
+  period: string;
+  focus: string;
+  highlights: string[];
+  tags: string[];
+  pipeline?: string[];
+}
+
+export const experience: ExperienceItem[] = [
+  {
+    company: "CompetitorPulse", // TODO: confirm framing once Saloni sends details
+    role: "Co-Founder",
+    subtitle: "Agentic AI Competitive Intelligence Platform",
+    location: "Remote",
+    period: "Present", // TODO: replace with actual start date
+    focus:
+      "Building a production multi-agent system with a co-founder that autonomously tracks competitors and generates strategic insights and weekly digests.",
+    highlights: [
+      "Architected agent orchestration layer with shared context management using NVIDIA Nemotron + Claude API",
+      "Built full-stack platform: Next.js 14, TypeScript, React, Supabase, PostgreSQL, Vercel serverless",
+      "Automated ingestion pipeline: Node.js, Cheerio, HTML diffing, Vercel Cron Jobs (6-hour intervals)",
+      "90% reduction in manual competitor tracking effort",
+    ],
+    tags: ["Multi-Agent AI", "Next.js", "Claude API", "Supabase", "TypeScript"],
+    pipeline: [
+      "Orchestrator",
+      "Web Scraper",
+      "HTML Differ",
+      "Signal Detector",
+      "Analyzer",
+      "Insight Gen",
+      "Digest Writer",
+    ],
+  },
   {
     company: "Panasonic Connect North America",
     role: "Software Engineer Intern",
@@ -69,21 +105,41 @@ export const experience = [
 
 export const projects = [
   {
-    id: "competitorpulse",
-    title: "CompetitorPulse",
-    tagline: "Agentic AI competitive intelligence platform",
+    id: "pantheon",
+    title: "Pantheon",
+    tagline: "Real-time multiplayer AI god game — SpacetimeDB Hackathon",
     description:
-      "Production multi-agent system using 7 coordinated AI agents to autonomously generate strategic insights, weekly digests, and competitor signal analysis.",
-    impact: "90% reduction in manual tracking",
+      "Real-time multiplayer strategy simulation where human players join as gods to influence four autonomous AI civilizations, powered by Claude Sonnet 4.6 and a SpacetimeDB backend with zero explicit sync layer.",
+    impact: "Persistent world simulation running across 3 synced surfaces",
     details: [
-      "Architected agent orchestration layer with shared context management using NVIDIA Nemotron + Claude API",
-      "Built full-stack platform: Next.js 14, TypeScript, React, Supabase, PostgreSQL, Vercel serverless",
-      "Automated ingestion pipeline: Node.js, Cheerio, HTML diffing, Vercel Cron Jobs (6-hour intervals)",
+      "Backend fully in SpacetimeDB (TypeScript WASM module) — 8 tables, transactional reducers, scheduled timers driving autonomous world ticks every 15s even with no clients connected",
+      "Batched AI decision-making: stable civilizations use a rule-based fast path; dramatic moments batch into a single Claude tool-use call per tick",
+      "4 API routes (ai-tick, miracle-reaction, narrate-miracle, divine-echo) all use structured tool-use output — no regex or freeform JSON parsing",
+      "3 simultaneous real-time surfaces (big screen, god panel, join flow) synced purely through SpacetimeDB subscriptions, no Redux or polling",
     ],
-    tags: ["Multi-Agent AI", "Next.js", "Claude API", "Supabase", "TypeScript"],
+    tags: ["SpacetimeDB", "Next.js 15", "Claude Sonnet 4.6", "Framer Motion", "TypeScript", "Real-Time Multiplayer"],
     link: null,
-    accentLight: "#D4507A",
-    accentDark: "#E8708F",
+    accentLight: "#B8860B",
+    accentDark: "#E8C468",
+    animation: "agent-network",
+  },
+  {
+    id: "sealed-state-poker",
+    title: "Sealed-State Poker Simulation",
+    tagline: "Four AI agents reasoning under private information constraints",
+    description:
+      "A sealed-state multi-agent simulation using Texas Hold'em as its demonstration environment — four AI agents with distinct personalities play three scripted hands under real information asymmetry, prototyping a pattern for high-stakes domains like M&A negotiation and litigation strategy.",
+    impact: "Full audit trail + live in-character agent Q&A for post-demo interaction",
+    details: [
+      "Enforced the sealed-state constraint structurally in the generation pipeline — each agent's LLM call only ever receives its own hole cards, never another agent's private information",
+      "Offline generation pipeline (agents.py → generate.py → hands.json → voices.py) decouples AI inference from live demo reliability; the frontend is a static event player",
+      "Event-driven playback engine in React replays a JSON event contract (deal/action/showdown) with ElevenLabs voice lines and Framer Motion card animations",
+      "Full audit trail logged to localStorage + an API endpoint, with per-decision reasoning text and tags (BLUFF, TRAP, OPTIMAL_FOLD, HERO_CALL, TILT)",
+    ],
+    tags: ["Multi-Agent AI", "Next.js", "Python", "Claude API", "ElevenLabs", "Framer Motion"],
+    link: null,
+    accentLight: "#0F7A4A",
+    accentDark: "#3FCB86",
     animation: "agent-network",
   },
   {
@@ -147,7 +203,6 @@ export const impactStats = [
   { value: "90%", label: "Competitor tracking automated", icon: "Target" },
   { value: "7", label: "AI agents orchestrated", icon: "Cpu" },
   { value: "90%", label: "ECG classification accuracy", icon: "Activity" },
-  { value: "78.80", label: "chrF score in NMT", icon: "BarChart3" },
   { value: "15+", label: "Internal assets authored", icon: "Layers" },
 ];
 
@@ -252,44 +307,5 @@ export const skills = [
       "Postman",
       "Visual Studio",
     ],
-  },
-];
-
-export const nmtExamples = [
-  {
-    turkish: "Merhaba, benim adım Saloni.",
-    english: "Hello, my name is Saloni.",
-    bleu: 92.4,
-    chrf: 95.1,
-  },
-  {
-    turkish: "Bugün hava çok güzel.",
-    english: "The weather is very nice today.",
-    bleu: 78.3,
-    chrf: 84.7,
-  },
-  {
-    turkish: "Yapay zeka geleceğin teknolojisidir.",
-    english: "Artificial intelligence is the technology of the future.",
-    bleu: 71.2,
-    chrf: 79.8,
-  },
-  {
-    turkish: "Makine öğrenmesi çok ilginç bir alan.",
-    english: "Machine learning is a very interesting field.",
-    bleu: 68.5,
-    chrf: 76.2,
-  },
-  {
-    turkish: "İstanbul dünyanın en güzel şehridir.",
-    english: "Istanbul is the most beautiful city in the world.",
-    bleu: 65.8,
-    chrf: 74.1,
-  },
-  {
-    turkish: "Türk mutfağı dünyaca ünlüdür.",
-    english: "Turkish cuisine is world famous.",
-    bleu: 73.9,
-    chrf: 81.3,
   },
 ];

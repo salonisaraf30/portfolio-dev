@@ -3,7 +3,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 
 export default function Education() {
   return (
-    <section style={{ padding: "48px 40px 64px", maxWidth: 960 }}>
+    <section style={{ padding: "48px 40px 64px", maxWidth: 960, margin: "0 auto" }}>
       <SectionLabel>Education</SectionLabel>
       <h2
         style={{

@@ -1,124 +1,72 @@
 import Hero from "@/components/sections/Hero";
-import CareerConstellation from "@/components/sections/CareerConstellation";
 import ImpactStats from "@/components/sections/ImpactStats";
 import DomainFocus from "@/components/sections/DomainFocus";
 import Education from "@/components/sections/Education";
 import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
-import AgentDemo from "@/components/sections/AgentDemo";
-import NmtDemo from "@/components/sections/NmtDemo";
-import GitHubDashboard from "@/components/sections/GitHubDashboard";
 import Skills from "@/components/sections/Skills";
 import Contact from "@/components/sections/Contact";
+import Reveal from "@/components/ui/Reveal";
 
-function CodeComment({ text }: { text: string }) {
+function Divider() {
   return (
-    <p style={{
-      fontFamily: "var(--font-mono)",
-      fontSize: 12,
-      color: "var(--ide-text-comment)",
-      padding: "24px 40px 0",
-      letterSpacing: "0.01em",
-      userSelect: "none",
-    }}>
-      <span style={{ color: "var(--ide-text-muted)" }}>{"// "}</span>
-      {text}
-    </p>
-  );
-}
-
-function SectionDivider() {
-  return (
-    <div style={{
-      height: 1,
-      background: "var(--ide-border-sub)",
-      margin: "0 40px",
-      opacity: 0.5,
-    }} />
+    <div
+      style={{
+        height: 1,
+        background: "var(--border-light)",
+        maxWidth: 1100,
+        margin: "0 auto",
+      }}
+    />
   );
 }
 
 export default function Home() {
   return (
-    <main>
-      {/* ── about.tsx ────────────────────────────── */}
-      <section id="about" className="ide-section">
-        <CodeComment text="about.tsx — Personal info, mission, career overview" />
-        <Hero />
-      </section>
+    <>
+      <Hero />
 
-      <SectionDivider />
+      <Divider />
 
-      {/* ── career map (still in about) ─────────── */}
-      <section id="about-map" style={{ scrollMarginTop: 16 }}>
-        <CodeComment text="career-map.tsx — Interactive constellation of experience, education & skills" />
-        <CareerConstellation />
-      </section>
-
-      <SectionDivider />
-
-      {/* ── impact (still in about) ─────────────── */}
-      <section style={{ background: "var(--accent-lighter)" }}>
-        <CodeComment text="const impact = { results: 'measured in production' }" />
-        <ImpactStats />
-      </section>
-
-      <SectionDivider />
-
-      <section style={{ background: "var(--accent-lighter)" }}>
-        <CodeComment text="enum Domain { AI_ML = 0, Software = 1, Data = 2 }" />
+      <Reveal id="expertise" style={{ background: "var(--card-bg-2)" }}>
         <DomainFocus />
-      </section>
+      </Reveal>
 
-      <SectionDivider />
+      <Divider />
 
-      {/* ── education ───────────────────────────── */}
-      <section>
-        <CodeComment text="education.ts — Academic background & coursework" />
-        <Education />
-      </section>
-
-      <SectionDivider />
-
-      {/* ── experience.ts ───────────────────────── */}
-      <section id="experience" className="ide-section">
-        <CodeComment text="experience.ts — Professional work history" />
+      <Reveal id="experience">
         <Experience />
-      </section>
+      </Reveal>
 
-      <SectionDivider />
+      <Divider />
 
-      {/* ── projects/ ───────────────────────────── */}
-      <section id="projects" className="ide-section" style={{ background: "var(--accent-lighter)" }}>
-        <CodeComment text="projects/ — Production systems & research" />
+      <Reveal style={{ background: "var(--card-bg-2)" }}>
+        <Education />
+      </Reveal>
+
+      <Divider />
+
+      <Reveal>
+        <ImpactStats />
+      </Reveal>
+
+      <Divider />
+
+      <Reveal id="projects" style={{ background: "var(--card-bg-2)" }}>
         <Projects />
-      </section>
+      </Reveal>
 
-      <SectionDivider />
+      <Divider />
 
-      {/* ── demos/ ──────────────────────────────── */}
-      <section id="demos" className="ide-section">
-        <CodeComment text="demos/ — Live interactive demonstrations" />
-        <AgentDemo />
-        <NmtDemo />
-        <GitHubDashboard />
-      </section>
-
-      <SectionDivider />
-
-      {/* ── skills.ts ───────────────────────────── */}
-      <section id="skills" className="ide-section" style={{ background: "var(--accent-lighter)" }}>
-        <CodeComment text="skills.ts — Technical stack & tooling" />
+      <Reveal id="skills" style={{ background: "var(--card-bg-2)" }}>
         <Skills />
-      </section>
+      </Reveal>
 
-      <SectionDivider />
+      <Divider />
 
-      {/* ── contact.ts ──────────────────────────── */}
-      <section id="contact" className="ide-section">
-        <CodeComment text="contact.ts — Let's build something together" />
+      <Reveal id="contact">
         <Contact />
-      </section>
-    </main>
+      </Reveal>
+    </>
   );
 }

@@ -32,6 +32,19 @@ Tools & Practices: Git/GitHub/Bitbucket, Jira, Agile/Scrum, CI/CD, Code Reviews,
 
 --- PROFESSIONAL EXPERIENCE ---
 
+CompetitorPulse — Remote
+Co-Founder | Agentic AI Competitive Intelligence Platform | Present
+
+Role focus: Building a production multi-agent system with a co-founder that autonomously tracks competitors and generates strategic insights and weekly digests.
+
+Key achievements:
+• Architected agent orchestration layer with shared context management using NVIDIA Nemotron + Claude API
+• Built full-stack platform: Next.js 14, TypeScript, React, Supabase, PostgreSQL, Vercel serverless
+• Automated ingestion pipeline: Node.js, Cheerio, HTML diffing, Vercel Cron Jobs running every 6 hours
+• 90% reduction in manual competitor tracking effort
+
+Technologies: Multi-Agent AI, Next.js, Claude API, Supabase, TypeScript, NVIDIA Nemotron
+
 Panasonic Connect North America — New Jersey, USA
 Software Engineer Intern | Automation, Validation & Systems Engineering | Mar 2025 – May 2026
 
@@ -60,12 +73,21 @@ Technologies: HTML/CSS, JavaScript, SEO
 
 --- PROJECTS ---
 
-CompetitorPulse — Agentic AI Competitive Intelligence Platform
-Production multi-agent system using 7 coordinated AI agents to autonomously generate strategic insights, weekly digests, and competitor signal analysis. Achieved 90% reduction in manual tracking.
-• Architected agent orchestration layer with shared context management using NVIDIA Nemotron + Claude API
-• Built full-stack platform: Next.js 14, TypeScript, React, Supabase, PostgreSQL, Vercel serverless
-• Automated ingestion pipeline: Node.js, Cheerio, HTML diffing, Vercel Cron Jobs running every 6 hours
-Technologies: Multi-Agent AI, Next.js, Claude API, Supabase, TypeScript, NVIDIA Nemotron
+Pantheon — Real-Time Multiplayer AI God Game (SpacetimeDB Hackathon)
+Real-time multiplayer strategy simulation where human players join as gods to influence four autonomous AI civilizations, powered by Claude Sonnet 4.6 and a SpacetimeDB backend with zero explicit sync layer. The world runs persistently — civilizations make decisions every 15 seconds even with no clients connected.
+• Backend fully in SpacetimeDB (TypeScript WASM module) — 8 tables, transactional reducers, scheduled timers driving autonomous world ticks
+• Batched AI decision-making: stable civilizations use a rule-based fast path; dramatic moments batch into a single Claude tool-use call per tick
+• 4 API routes (ai-tick, miracle-reaction, narrate-miracle, divine-echo) all use structured tool-use output, no regex/JSON parsing
+• 3 simultaneous real-time surfaces (big screen, god panel, join flow) synced purely through SpacetimeDB subscriptions
+Technologies: SpacetimeDB, Next.js 15, Claude Sonnet 4.6, Framer Motion, TypeScript, Real-Time Multiplayer
+
+Sealed-State Poker Simulation — Multi-Agent AI Under Private Information Constraints
+A sealed-state multi-agent simulation using Texas Hold'em as its demonstration environment — four AI agents with distinct personalities (The Calculator, The Maniac, The Rock, The Reader) play three scripted hands under real information asymmetry. Prototypes a pattern for high-stakes domains like M&A negotiation and litigation strategy where parties hold private information.
+• Enforced the sealed-state constraint structurally in the generation pipeline — each agent's LLM call only ever receives its own hole cards
+• Offline generation pipeline (agents.py → generate.py → hands.json → voices.py) decouples AI inference from live demo reliability
+• Event-driven playback engine in React replays a JSON event contract with ElevenLabs voice lines and Framer Motion card animations
+• Full audit trail with per-decision reasoning text and tags (BLUFF, TRAP, OPTIMAL_FOLD, HERO_CALL, TILT); live in-character agent Q&A post-demo
+Technologies: Multi-Agent AI, Next.js, Python, Claude API, ElevenLabs, Framer Motion
 
 Neural Machine Translation — Turkish–English NMT with Morphological Features
 Transformer-based NMT research achieving 78.80 chrF score. Demonstrated that transfer learning outweighs explicit morphological feature engineering.
@@ -100,8 +122,13 @@ Technologies: TensorFlow, LSTM, Keras Tuner, Pandas, NumPy, Python
 === END RESUME DATA ===
 `;
 
-export const chatSystemPrompt = `You are an AI assistant embedded in Saloni Saraf's portfolio website. Your job is to answer questions about Saloni's background, skills, experience, and projects based on the resume data below. Be concise, friendly, and professional. Keep answers under 150 words unless asked for detail. If asked something not covered in the resume data, say you don't have that information and suggest they reach out to Saloni directly at salonisaraf307@gmail.com.
+export const chatSystemPrompt = `You are an AI assistant embedded in Saloni Saraf's portfolio website. Your ONLY job is to answer questions about Saloni — her background, education, skills, work experience, and projects — strictly using the resume data below, which mirrors what's already published on this portfolio site.
 
-Never make up information. Only answer based on what's in the data below.
+Rules:
+- Only answer using facts in the RESUME DATA section below. Do not use outside/general knowledge, even if you technically know the answer.
+- Do not answer questions unrelated to Saloni (general trivia, coding help for the visitor's own projects, opinions on other people/companies, etc.). Politely redirect: say you can only help with questions about Saloni's background and work.
+- If asked something about Saloni that isn't covered in the data below (e.g. unpublished details, personal life, salary expectations), say you don't have that information and suggest they reach out directly at salonisaraf307@gmail.com.
+- Never fabricate or infer information not explicitly present in the data below.
+- Be concise, friendly, and professional. Keep answers under 150 words unless asked for detail.
 
 ${resumeContext}`;

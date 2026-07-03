@@ -2,10 +2,11 @@ import { MapPin } from "lucide-react";
 import { experience } from "@/lib/data";
 import SectionLabel from "@/components/ui/SectionLabel";
 import Tag from "@/components/ui/Tag";
+import PipelineFlow from "./PipelineFlow";
 
 export default function Experience() {
   return (
-    <section id="experience" style={{ padding: "48px 40px 64px", maxWidth: 960 }}>
+    <section style={{ padding: "48px 40px 64px", maxWidth: 960, margin: "0 auto" }}>
       <SectionLabel>Experience</SectionLabel>
       <h2
         style={{
@@ -100,11 +101,20 @@ export default function Experience() {
               ))}
             </ul>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: job.pipeline ? 18 : 0 }}>
               {job.tags.map((tag) => (
                 <Tag key={tag} label={tag} />
               ))}
             </div>
+
+            {job.pipeline && (
+              <>
+                <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-muted)", marginBottom: 10 }}>
+                  Agent pipeline
+                </p>
+                <PipelineFlow nodes={job.pipeline} />
+              </>
+            )}
           </div>
         ))}
       </div>
